@@ -1,0 +1,53 @@
+.chapter-brief, .brief-empty { margin: 0; color: #26382b; }
+.brief-lead {
+  margin: 0 0 14px;
+  font: 500 16px/1.85 var(--sans);
+  color: #233e2e;
+}
+.brief-point { margin: 0 0 13px; }
+.brief-point h2 {
+  margin: 0 0 4px;
+  font: 600 18px/1.55 var(--heading-serif);
+  color: #1c3023;
+}
+.brief-point p {
+  margin: 0;
+  font: 400 15px/1.9 var(--sans);
+  color: #354639;
+  overflow-wrap: anywhere;
+}
+.brief-info {
+  margin-top: 22px;
+  padding-top: 8px;
+  border-top: 1px solid var(--reader-line);
+  font: 12px/1.7 var(--sans);
+  color: #536656;
+}
+.brief-info summary { cursor: pointer; min-height: 28px; }
+.brief-info p { margin: 6px 0; }
+.brief-empty { display: grid; justify-items: center; gap: 6px; padding-block: 12px; text-align: center; }
+.brief-empty p { margin: 0 0 6px; font: 14px/1.8 var(--sans); color: #526655; }
+.brief-read-original { min-height: 40px; color: #315c42; font-size: 13px; }
+.brief-read-original:focus-visible, .brief-info summary:focus-visible { outline: 2px solid #53794d; outline-offset: 3px; }
+
+.guide-map {
+  margin: 12px 0 14px;
+  border-top: 1px solid var(--reader-line);
+}
+.guide-map > summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 4px;
+  color: #24533b;
+  font: 500 13px/1.5 var(--sans);
+  cursor: pointer;
+}
+.guide-map > summary::-webkit-details-marker { display: none; }
+.guide-map > summary svg { width: 15px; height: 15px; }
+.guide-map[open] > summary svg { transform: rotate(180deg); }
+.guide-map[open] > .framework { margin: 9px 0 16px; }
+
+.guide-map > summary:focus-visible { outline: 2px solid #497345; outline-offset: 2px; }
+

@@ -1,0 +1,26 @@
+.original-panel.pdf-original .original-pane-scroll{padding:0;overflow:hidden;display:flex;min-height:0}
+.pdf-reader{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;background:#f0f1ec}
+.pdf-reader-toolbar{flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;padding:3px 7px;border-bottom:1px solid #dce3d5;background:#fbfcf8}
+.pdf-reader-page-controls,.pdf-reader-zoom-controls{display:flex;align-items:center;gap:3px;font:12px/1.45 var(--sans);color:#4b6244}
+.pdf-reader button,.pdf-reader a,.pdf-reader select{font:inherit;min-height:30px;border:1px solid transparent;border-radius:4px;color:#35532d;background:transparent;cursor:pointer}
+.pdf-reader button,.pdf-reader a{min-width:28px;padding:0 4px}
+.pdf-reader-page-controls>button{font-size:18px;line-height:1}
+.pdf-reader select{max-width:104px;padding:0 4px;border-color:#d1ddca;background:#fff}
+.pdf-reader button:hover:not(:disabled),.pdf-reader a:hover{background:#eaf2e5;border-color:#95b187}
+.pdf-reader button:disabled{opacity:.4;cursor:default}
+.pdf-reader a{display:inline-grid;place-items:center}
+.pdf-reader a svg{width:15px;height:15px}
+.pdf-reader [data-pdf-zoom]{min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.pdf-reader-status{font:12px/1.8 var(--sans);padding:8px 14px;color:#546d4c;background:#f2f6ee;flex-shrink:0}
+.pdf-reader-status.error{color:#825534;background:#fff5e9}
+.pdf-reader-viewport{flex:1;min-height:0;overflow:auto;padding:4px;scrollbar-width:thin;scrollbar-color:#b9c7b0 #eef0e8;overscroll-behavior:contain}
+.pdf-reader-page{width:100%;min-width:0;margin:0 auto;box-shadow:0 2px 12px #1c35251a;background:#fff;line-height:0}
+.pdf-reader-page img{width:100%;height:auto;display:block;max-width:none}
+.pdf-reader-unavailable{padding:22px;color:#596b50;font:14px/1.8 var(--sans)}
+.pdf-reader-unavailable h3{font-size:17px;color:#2e4930}
+.pdf-reader :is(button,a,select):focus-visible{outline:2px solid #59814e;outline-offset:2px}
+.reference-pdf-reader{height:70dvh;min-height:400px;display:flex;border:1px solid #d9e2d2;border-radius:7px;overflow:hidden}
+.reference-side-note{display:none;font:14px/1.9 var(--sans);color:#51684a;padding:22px;background:#f1f5ed;border:1px solid #dce5d5;border-radius:6px}
+.compare-open .reference-pdf-reader{display:none}.compare-open .reference-side-note{display:block}
+@media(max-width:700px){.reference-pdf-reader{height:65dvh;min-height:360px}}
+@media(pointer:coarse){.pdf-reader button,.pdf-reader a,.pdf-reader select{min-height:40px}}

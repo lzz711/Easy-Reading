@@ -1,0 +1,282 @@
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --skin-panel: #f5f7f6;
+  --skin-card: #ffffff;
+  --skin-selected: #e4efe7;
+  --skin-hover: #edf3ee;
+  --skin-quiet: #55675d;
+  --skin-divider: #d9e2dc;
+  --skin-control: #9eb0a3;
+  --skin-accent: #24563d;
+  --skin-accent-fill: #21543b;
+  --skin-accent-ink: #ffffff;
+  --skin-warning: #745625;
+  --skin-error: #9a3c38;
+  --skin-scrim: #1a2c2355;
+  --skin-shimmer: #ffffff;
+  --line: var(--skin-divider);
+  --reader-line: var(--skin-divider);
+  --forest: var(--skin-accent);
+  --green: var(--skin-accent);
+  --sage: var(--skin-selected);
+  --muted: var(--skin-quiet);
+  --white: var(--skin-card);
+}
+
+:root[data-skin="green"] {
+  --paper: #f0f6ef;
+  --skin-panel: #e6efe5;
+  --skin-card: #f8fcf7;
+  --skin-selected: #d7e8d8;
+  --skin-hover: #e1ede1;
+  --skin-divider: #ccdccc;
+  --skin-shimmer: #f8fff7;
+}
+
+:root[data-skin="warm"] {
+  --paper: #f8f7f3;
+  --skin-panel: #f1efe8;
+  --skin-card: #fffdf8;
+  --skin-divider: #dedbd0;
+  --skin-control: #aaa89a;
+  --skin-shimmer: #fffdf7;
+}
+
+:root[data-skin="dark"] {
+  color-scheme: dark;
+  --paper: #171b19;
+  --skin-panel: #1e2421;
+  --skin-card: #252d28;
+  --skin-selected: #304438;
+  --skin-hover: #293730;
+  --skin-quiet: #adbbb2;
+  --skin-divider: #3a4940;
+  --skin-control: #6e8274;
+  --skin-accent: #a4d7b2;
+  --skin-accent-fill: #9dcea9;
+  --skin-accent-ink: #142519;
+  --skin-warning: #ead099;
+  --skin-error: #f0a9a2;
+  --skin-scrim: #060a08a0;
+  --skin-shimmer: #445e4d;
+  --ink: #e8eeea;
+}
+
+:root[data-accent="blue"] {
+  --skin-accent: #235a7e;
+  --skin-accent-fill: #b7dcf4;
+  --skin-accent-ink: #173c56;
+  --skin-selected: #e0eff9;
+  --skin-hover: #eef6fc;
+}
+:root[data-accent="purple"] {
+  --skin-accent: #65498a;
+  --skin-accent-fill: #ddcef3;
+  --skin-accent-ink: #402862;
+  --skin-selected: #eee6f8;
+  --skin-hover: #f5effb;
+}
+:root[data-skin="dark"][data-accent="blue"] {
+  --skin-accent: #b2d9f4;
+  --skin-selected: #2e4356;
+  --skin-hover: #253644;
+  --skin-shimmer: #47667e;
+}
+:root[data-skin="dark"][data-accent="purple"] {
+  --skin-accent: #e2d1ff;
+  --skin-selected: #473952;
+  --skin-hover: #352c41;
+  --skin-shimmer: #685278;
+}
+
+.topbar-tools { display: flex; align-items: center; justify-content: end; gap: 8px; }
+.topbar:has(.theme-picker[open]) { z-index: 36; }
+.theme-picker { position: relative; font-size: 12px; white-space: nowrap; color: var(--skin-quiet); }
+.theme-picker summary {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--skin-control);
+  border-radius: 5px;
+  color: var(--skin-accent);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.theme-picker summary::-webkit-details-marker { display: none; }
+.theme-picker summary svg { width: 12px; height: 12px; }
+.theme-picker[open] summary svg { transform: rotate(180deg); }
+.theme-picker summary:hover { background: var(--skin-hover); }
+.appearance-options {
+  position: absolute;
+  inset: calc(100% + 7px) 0 auto auto;
+  display: grid;
+  gap: 8px;
+  width: 216px;
+  padding: 10px;
+  border: 1px solid var(--skin-divider);
+  border-radius: 7px;
+  background: var(--skin-card);
+  box-shadow: 0 6px 24px var(--skin-scrim);
+}
+.appearance-options label { display: grid; grid-template-columns: 1fr minmax(0, 104px); align-items: center; gap: 6px; }
+.theme-picker select {
+  min-height: 36px;
+  padding: 0 6px;
+  border: 1px solid var(--skin-control);
+  border-radius: 5px;
+  background: var(--skin-card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-picker :is(summary,select):focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 2px; }
+@media (max-width: 420px) {
+  .topbar-tools { gap: 5px; }
+  .theme-picker select { padding-inline: 3px; }
+  .topbar .global-search { padding-inline: 7px; gap: 5px; }
+  .topbar .global-search svg { width: 14px; }
+}
+
+.sidebar, .study-side-panel, .chat-panel, .chat-panel .composer-area,
+.workspace .evidence-panel, .pdf-reader, .pdf-reader-toolbar,
+.saved-chat-toolbar, .generation-status {
+  background: var(--skin-panel);
+  color: var(--ink);
+}
+html :is(dialog, .evidence-card, .chat-panel .answer-card, .chat-panel .composer-input,
+  .book-card, .note-card, .search-result, .book-outline-thread, .framework-branch,
+  .saved-chat-list-panel, .saved-chat-row, #english-player, #english-selection) {
+  background: var(--skin-card);
+  color: var(--ink);
+  border-color: var(--skin-divider);
+}
+html dialog::backdrop, .drawer-backdrop, .study-side-backdrop { background: var(--skin-scrim); }
+html .study-side-header, html .chat-header, html .chat-panel .learning-modes,
+html .chat-panel .composer-area, html :is(.answer-check, .library-tools, .activity-row, .framework-dialog > header) {
+  border-color: var(--skin-divider);
+}
+.column-resizer::after, .framework-lines span { background: var(--skin-control); }
+.column-resizer:hover::after, .column-resizer:focus-visible::after,
+html .reading-toolbar .tabs button.active::after,
+html .chapter-item.active::before { background: var(--skin-accent); }
+
+html .workspace .chapter-header :is(h1,h1.long-title),
+html :is(.brief-lead, .brief-point h2, .lesson-section h2, .lesson-practice h2,
+  .lesson-extension h2, .lesson-extension h3, .english-title h1, .framework-dialog h2,
+  .pdf-reader-unavailable h3, .empty-state h3, .book-outline-layout, .chapter-location .breadcrumb-book) {
+  color: var(--ink);
+}
+html :is(.brief-point, .lesson-section, .brief-takeaway, .lesson-extension, .lesson-practice, .book-guide section) :is(p,li),
+html .lesson-card.markdown-body p, html .study-lesson .lesson-section > :is(ul,ol),
+html .brief-point > :is(ul,ol), html .markdown-body p, html .chat-panel .chat-welcome p,
+html :is(.english-prose, .english-listen-line, .english-example, .framework-branch-body,
+  .framework-detail, .evidence-text, .book-outline-thread p, .learning-question, .agent-explainer p,
+  .note-card p, .search-result p, .study-lesson, .chapter-brief) {
+  color: var(--ink);
+}
+html :is(.chapter-item .chapter-number, .chapter-heading, .sidebar-book > p, .breadcrumb, .breadcrumb .breadcrumb-chapter,
+  .brief-info, .brief-empty p, .lesson-unavailable p, .book-outline-header p, .book-outline-notice,
+  .book-guide-reading-time, .book-outline-coverage, .book-outline-catalog summary span, .global-search,
+  .evidence-heading span, .answer-meta, .evidence-caption, .source-footnote, .reading-content-note,
+  .chat-panel .model-note, .chat-panel #saved-chat-status, .chat-heading .chat-context, .loading-answer,
+  .saved-chat-list-heading p, .saved-chat-open small, .english-notice, .english-dictionary-source,
+  .english-saved-item span, .english-origin, .english-translation, .learning-progress small, .learning-recap small,
+  .reading-toolbar .tabs button, #reset-widths-button, .book-details p, .book-details .book-bottom,
+  .activity-row p, .activity-row time, .note-card footer, .pdf-review-note,
+  #book-generation-options small, #book-upload-types, #book-import-feedback, #weread-status,
+  #weread-settings-status, .framework-leaves, generation-timer, .generation-duration) {
+  color: var(--skin-quiet);
+}
+input::placeholder, textarea::placeholder { color: var(--skin-quiet); }
+
+html :is(.brand, .brand-dot, .text-button, .icon-button, .evidence-link, .answer-label, .reading-followup,
+  .guide-map > summary, .brief-read-original, .lesson-hint, .chapter-title-toggle, .framework-chevron,
+  .book-outline-modes button, .book-outline-chapter, .book-outline-open, .import-button,
+  .main-nav button, .chapter-item, .study-side-modes button, .chapter-navigation .side-toggle,
+  .study-mode button, .learning-modes button, .learning-actions button, .learning-retry,
+  .saved-chat-toggle, .saved-chat-new, .saved-chat-open, .chat-panel .composer-tools button,
+  .english-modes button, .english-secondary, .english-actions button, .english-shelf-toggle,
+  .pdf-reader button, .pdf-reader a, .pdf-reader select, .pdf-import-footer button, .generation-heading),
+html #weread-dialog a, html #weread-settings summary {
+  color: var(--skin-accent);
+}
+html :is(.chapter-item.active, .main-nav button.active, .study-side-modes button[aria-pressed="true"],
+  .chapter-navigation .side-toggle[aria-expanded="true"], .chapter-navigation .study-mode button[aria-pressed="true"],
+  .book-outline-modes button[aria-pressed="true"], .english-modes button[aria-pressed="true"],
+  .saved-chat-row.selected, #book-generation-options > label:has(:checked)) {
+  background: var(--skin-selected);
+  color: var(--skin-accent);
+}
+html .workspace .reading-toolbar .tabs button.active { color: var(--skin-accent); }
+html :is(.main-nav button, .chapter-item, .study-side-modes button, .chapter-navigation .side-toggle,
+  .book-outline-open, .theme-picker select, .secondary-button, .framework-branch, .icon-button):hover {
+  background: var(--skin-hover);
+}
+html :is(.primary-button, .send-button, .framework-root, .toast, .reading-selection, .learning-modes button[aria-pressed="true"],
+  .english-primary, .english-player-bar button[data-play], .pdf-import-footer .primary-button) {
+  background: var(--skin-accent-fill);
+  color: var(--skin-accent-ink);
+  border-color: var(--skin-accent-fill);
+}
+html .reading-selection button:is(:hover,:focus-visible) {
+  background: color-mix(in srgb, var(--skin-accent-fill) 82%, var(--skin-accent-ink));
+}
+html :is(.primary-button, .send-button, .english-primary):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--skin-accent-fill) 88%, var(--ink));
+}
+
+html :is(.brief-takeaway, .lesson-practice, .lesson-example, .evidence-text, .retrieved-preview,
+  .learning-scenario, .learning-feedback blockquote, .english-translation, .english-dialog blockquote,
+  .activity-icon, .reference-side-note, .pdf-outline-editor,
+  .pdf-page-preview, .saved-chat-new, .library-tip, .check-status, .answer-status-button),
+html .book-outline-thread::before {
+  background: var(--skin-hover);
+  color: var(--ink);
+}
+html :is(.question-bubble span, .learning-steps b, .citation) { background: var(--skin-selected); color: var(--skin-accent); }
+html :is(.saved-chat-source-warning, .check-status.warning, .answer-status-button.warning, .pdf-reader-status.error) {
+  color: var(--skin-warning);
+  background: var(--skin-card);
+}
+html :is(.check-status.failed, .saved-chat-row-actions button:last-child) { color: var(--skin-error); }
+html :is(.import-button, .book-outline-open, .secondary-button, .chapter-navigation .side-toggle,
+  .chapter-navigation .study-mode, .chapter-picker select, .reference-pdf-reader) { border-color: var(--skin-control); }
+html :is(dialog input:not([type="radio"]), dialog select, dialog textarea, .chapter-picker select,
+  .pdf-reader select, #english-player select, .english-select select) {
+  color: var(--ink);
+  background: var(--skin-card);
+  border-color: var(--skin-control);
+}
+html .chat-panel .composer-input { border-color: var(--skin-control); }
+html .chat-panel .composer textarea { background: transparent; color: var(--ink); }
+html .lesson-card.markdown-body strong, html .lesson-card.markdown-body li::marker,
+html :is(.brief-point, .study-lesson .lesson-section) li::marker { color: var(--skin-accent); }
+html .markdown-body :is(blockquote, pre, code, th) {
+  background: var(--skin-hover);
+  color: var(--ink);
+}
+html .markdown-body pre code { background: transparent; }
+.generation-status { border-color: var(--skin-divider); }
+.generation-lines span, .skeleton span { background: var(--skin-selected); }
+.generation-lines span::after { background: linear-gradient(90deg, transparent 30%, var(--skin-shimmer) 52%, transparent 74%); }
+.reading-scroll, .chapter-list, .chat-scroll { scrollbar-color: var(--skin-control) transparent; }
+
+#original-panel:is(:not([data-theme]), [data-theme="follow"]) {
+  --source-background: var(--skin-panel);
+  --source-ink: var(--ink);
+  --source-rule: var(--skin-divider);
+}
+#original-panel:is([data-theme="paper"], [data-theme="warm"]) { color-scheme: light; }
+#original-panel:is([data-theme="paper"], [data-theme="warm"], [data-theme="dark"]) .pdf-reader-toolbar {
+  background: var(--source-background);
+  color: var(--source-ink);
+  border-color: var(--source-rule);
+}
+#original-panel:is([data-theme="paper"], [data-theme="warm"], [data-theme="dark"]) .pdf-reader :is(button,a,select) {
+  color: var(--source-ink);
+}
+#original-panel .pdf-reader select { background: var(--source-background); }

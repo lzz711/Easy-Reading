@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Easy-Reading</title>
+  <meta name="description" content="Easy-Reading 阅读与英语学习工作台。">
+  <script>
+    if (location.protocol === 'file:') document.documentElement.classList.add('opened-as-file');
+  </script>
+  <style>
+    .opened-as-file body > :not(#local-preview-link) { display: none; }
+    .opened-as-file #local-preview-link { display: block; max-width: 32rem; margin: 12vh auto; padding: 24px; font: 16px/1.7 system-ui, sans-serif; }
+  </style>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/columns.css">
+  <link rel="stylesheet" href="/typography.css">
+  <link rel="stylesheet" href="/chapter-navigation.css">
+  <link rel="stylesheet" href="/learning.css">
+  <link rel="stylesheet" href="/pdf-import.css">
+  <link rel="stylesheet" href="/retrieval-settings.css">
+  <link rel="stylesheet" href="/saved-chats.css">
+  <link rel="stylesheet" href="/framework.css">
+  <link rel="stylesheet" href="/brief.css">
+  <link rel="stylesheet" href="/pdf-reader.css">
+  <link rel="stylesheet" href="/english-reader.css">
+  <link rel="stylesheet" href="/reading-layout.css">
+  <link rel="stylesheet" href="/book-outline.css">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/generation-status.css">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/atlas.css">
+</head>
+<body>
+  <main id="local-preview-link" hidden>
+    <h1>打开 Easy-Reading 地图版</h1>
+    <p>请通过本地预览地址打开，页面才能加载样式和章节内容。</p>
+    <a href="http://127.0.0.1:8781/">进入地图版预览 →</a>
+  </main>
+  <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/><path d="M12 5v15"/></symbol>
+    <symbol id="i-study" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5M4 18h16"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 21H4V3h16v10M8 7h8M8 11h5M14 16l5-5 3 3-5 5-4 1Z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M4 21V12h4v9M10 21V7h4v14M16 21V3h4v18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4 18-7ZM10 14 21 3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-source" viewBox="0 0 24 24"><path d="M9 3H4v15h12V9L9 3ZM9 3v6h7M18 7h2v14H8v-1"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></symbol>
+    <symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-8 8m7 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand-group"><button class="icon-button mobile-menu" aria-label="打开目录" id="menu-button"><svg><use href="#i-menu"/></svg></button><a href="/" class="brand" id="atlas-home-link" aria-label="Easy-Reading，返回阅读地图">Easy-Reading<span class="brand-dot">.</span></a></div>
+    <nav class="main-nav" aria-label="主导航">
+      <button type="button" data-view="library"><svg aria-hidden="true"><use href="#i-book"/></svg><span>书架</span><span class="nav-count" id="book-count" hidden></span></button>
+      <button type="button" data-view="study" class="active"><svg aria-hidden="true"><use href="#i-study"/></svg><span>阅读</span></button>
+      <button type="button" data-view="notes"><svg aria-hidden="true"><use href="#i-note"/></svg><span>我的笔记</span><span class="nav-count" id="note-count"></span></button>
+      <button type="button" data-view="activity"><svg aria-hidden="true"><use href="#i-activity"/></svg><span>学习记录</span></button>
+    </nav>
+    <form class="global-search" id="search-form"><svg aria-hidden="true"><use href="#i-search"/></svg><label class="sr-only" for="library-search">搜索书籍或本书原文</label><input id="library-search" placeholder="搜索书籍或章节" autocomplete="off"></form>
+    <div class="topbar-tools">
+      <details class="theme-picker" id="appearance-menu">
+        <summary>外观 <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="appearance-options">
+          <label for="theme-select">背景<select id="theme-select"><option value="white">白色</option><option value="warm">米黄（原版）</option><option value="green">浅绿</option><option value="dark">深色</option></select></label>
+          <label for="accent-select">按钮强调色<select id="accent-select"><option value="green">绿色</option><option value="blue">浅蓝</option><option value="purple">淡紫</option></select></label>
+        </div>
+      </details>
+      <button type="button" class="import-button" data-open-model-settings>模型设置</button>
+      <button class="import-button" id="import-button" aria-label="导入书籍" title="支持 MD、TXT、EPUB、DOCX 最大 25 MB；PDF 最大 100 MB、2000 页"><svg aria-hidden="true"><use href="#i-upload"/></svg>导入书籍</button>
+    </div>
+  </header>
+
+  <div class="workspace" id="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="书籍目录">
+      <section class="sidebar-book"><h2 id="sidebar-book-title">The Wealth of Nations</h2><p id="sidebar-author">Adam Smith · 亚当·斯密</p><div class="chapter-heading"><span>本书目录</span><span id="chapter-count"></span></div><div class="chapter-list" id="chapter-list" aria-label="章节"></div></section>
+    </aside>
+
+    <div class="column-resizer" id="nav-resizer" role="separator" aria-label="调整导航栏宽度" aria-orientation="vertical" tabindex="0" title="拖动调整导航栏；方向键微调；双击恢复默认"></div>
+    <main class="main-panel" id="main-panel">
+      <section class="page-view atlas-view" id="home-view" aria-labelledby="atlas-title" hidden>
+        <header class="atlas-header">
+          <div class="atlas-heading"><span class="brand">Easy-Reading<span class="brand-dot">.</span></span><h1 id="atlas-title" tabindex="-1">名著地图</h1></div>
+          <div class="atlas-actions" id="atlas-view-actions">
+            <button type="button" class="secondary-button" id="atlas-saved-toggle" aria-expanded="false" aria-controls="atlas-saved">地图收藏</button>
+            <button type="button" class="secondary-button" id="atlas-import">导入书籍</button>
+            <button type="button" class="secondary-button" data-open-model-settings>模型设置</button>
+            <details class="atlas-skill-menu" id="book-study-menu">
+              <summary class="secondary-button" id="book-study-open">读书 Skill <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+              <div class="atlas-skill-options">
+                <a class="secondary-button" id="book-study-download" href="/downloads/book-study.zip" download>下载 Skill</a>
+                <button type="button" class="secondary-button" id="book-study-copy">复制安装指令</button>
+                <p id="book-study-status" role="status" hidden></p>
+                <textarea id="book-study-instructions" aria-label="Skill 安装指令" rows="5" readonly hidden></textarea>
+              </div>
+            </details>
+            <button type="button" class="secondary-button" id="atlas-edit">编辑地图</button>
+            <button type="button" class="primary-button" id="atlas-continue">进入阅读</button>
+          </div>
+          <div class="atlas-actions" id="atlas-edit-actions" hidden>
+            <button type="button" class="secondary-button" id="atlas-undo" disabled>撤销</button>
+            <button type="button" class="secondary-button" id="atlas-add">＋ 添加书籍</button>
+            <button type="button" class="primary-button" id="atlas-done">完成编辑</button>
+          </div>
+        </header>
+        <div class="atlas-map" id="atlas-map" role="group" tabindex="0" aria-label="名著地图，可以拖动或用方向键平移">
+          <div class="atlas-plane" id="atlas-plane">
+            <div class="atlas-stage" id="atlas-stage">
+              <img class="atlas-terrain" src="/atlas-assets/terrain.png" alt="" width="1672" height="941" draggable="false">
+              <div id="atlas-nodes"></div>
+            </div>
+          </div>
+        </div>
+        <div class="atlas-controls" role="group" aria-label="地图缩放">
+          <button type="button" id="atlas-zoom-out" aria-label="缩小地图" disabled>−</button>
+          <button type="button" id="atlas-zoom-in" aria-label="放大地图">＋</button>
+          <button type="button" id="atlas-reset">全图</button>
+        </div>
+        <div class="atlas-placement" id="atlas-placement" hidden>
+          <span id="atlas-placement-message" role="status"></span>
+          <button type="button" id="atlas-place-center">放在视野中心</button>
+          <button type="button" id="atlas-place-cancel">取消落点</button>
+        </div>
+        <aside class="atlas-detail" id="atlas-detail" aria-labelledby="atlas-book-title" tabindex="-1" hidden></aside>
+        <aside class="atlas-saved" id="atlas-saved" aria-label="地图收藏" hidden></aside>
+      </section>
+      <section class="study-view" id="study-view">
+        <nav class="chapter-navigation" aria-label="章节快捷导航" id="chapter-navigation">
+          <div class="chapter-location">
+            <div class="breadcrumb" id="breadcrumb">国富论</div>
+            <div class="chapter-navigation-controls"><button type="button" id="previous-chapter" aria-label="上一章" aria-keyshortcuts="[" title="上一章 · [" disabled><span aria-hidden="true">‹</span></button><label class="chapter-picker"><span class="sr-only">章节目录</span><select id="chapter-picker" aria-label="章节目录" title="按目录顺序跳转章节" disabled><option>正在打开目录…</option></select></label><button type="button" id="next-chapter" aria-label="下一章" aria-keyshortcuts="]" title="下一章 · ]" disabled><span aria-hidden="true">›</span></button></div>
+          </div>
+          <div class="section-toolbar">
+            <div class="study-mode" id="study-mode" role="group" aria-label="学习模式" hidden><button type="button" data-study-mode="chinese" aria-pressed="true">中文简读</button><button type="button" data-study-mode="english" aria-pressed="false">英语学习</button></div>
+            <div class="reading-actions">
+              <button class="text-button side-toggle" type="button" id="study-side-toggle" title="打开侧栏" aria-expanded="false" aria-controls="study-side-panel"><svg aria-hidden="true"><use href="#i-panel-right"/></svg><span>侧栏</span><span class="chat-notification" id="chat-notification" hidden></span></button>
+              <button class="text-button" id="reset-widths-button" title="恢复导航栏和右侧栏的默认宽度">重置栏宽</button>
+            </div>
+          </div>
+          <span class="sr-only" id="chapter-navigation-status" role="status"></span>
+        </nav>
+        <div class="reading-scroll" id="reading-scroll" tabindex="-1">
+          <div class="reading-heading">
+            <div class="chapter-header"><div class="title-row"><div class="chapter-title-block"><h1 id="chapter-title">Division of Labor</h1><button type="button" class="chapter-title-toggle" id="chapter-title-toggle" aria-expanded="false" aria-controls="chapter-title" hidden>展开完整标题</button></div><button class="icon-button source-mobile-button" id="source-mobile-button" aria-label="查看原文证据"><svg><use href="#i-source"/></svg></button></div></div>
+            <div class="reading-toolbar"><div class="tabs" role="tablist" aria-label="学习材料"><button role="tab" aria-selected="true" data-tab="summary" class="active">通览</button><button role="tab" aria-selected="false" data-tab="lesson">精读</button></div><button type="button" class="book-outline-open" id="reading-export" aria-haspopup="dialog" hidden>导出</button><button type="button" class="book-outline-open" id="book-outline-open" aria-controls="outline-view" disabled><svg aria-hidden="true"><use href="#i-book"/></svg>全书脉络</button></div>
+          </div>
+          <div class="reading-selection" id="reading-selection" role="group" aria-label="选中文字的操作" hidden>
+            <button type="button" data-selection-action="ask"><svg aria-hidden="true"><use href="#i-chat"/></svg>问 AI</button>
+            <button type="button" data-selection-action="note"><svg aria-hidden="true"><use href="#i-note"/></svg>记笔记</button>
+            <button type="button" data-selection-action="source"><svg aria-hidden="true"><use href="#i-book"/></svg>看原文</button>
+          </div>
+          <div id="reading-content" aria-live="polite"><div class="skeleton"><span></span><span></span><span></span></div></div>
+          <section id="english-content" aria-label="英语学习" hidden></section>
+        </div>
+        <div id="english-player" aria-label="英语播放器" hidden></div>
+      </section>
+
+      <section class="page-view" id="library-view" hidden><h1>图书馆</h1><div class="library-tools"><span id="library-summary"></span><button class="text-button" id="library-import-button">导入新书<svg aria-hidden="true"><use href="#i-plus"/></svg></button></div><div class="book-grid" id="book-grid"></div></section>
+      <section class="page-view book-outline-view" id="outline-view" aria-labelledby="book-outline-title" hidden>
+        <div class="book-outline-layout">
+          <header class="book-outline-header"><div><p id="book-outline-book"></p><h1 id="book-outline-title" tabindex="-1">全书脉络</h1></div><button type="button" class="book-outline-open" id="book-outline-back">回到阅读</button></header>
+          <div class="book-outline-modes" role="group" aria-label="全书阅读方式">
+            <button type="button" data-book-material="outline" aria-pressed="true">全书脉络</button>
+            <button type="button" data-book-material="guide" aria-pressed="false">几分钟读懂</button>
+          </div>
+          <div class="book-outline-content" id="book-outline-content" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="page-view" id="notes-view" hidden><h1>我的笔记</h1><div id="notes-list" class="notes-list"></div></section>
+      <section class="page-view" id="activity-view" hidden><h1>学习记录</h1><div id="activity-list" class="activity-list"></div></section>
+    </main>
+
+    <div class="column-resizer" id="side-resizer" role="separator" aria-label="调整阅读栏宽度" aria-orientation="vertical" tabindex="0" title="拖动调整栏宽；方向键微调；双击恢复默认"></div>
+    <button class="study-side-backdrop" id="study-side-backdrop" type="button" aria-label="收起侧栏" tabindex="-1" hidden></button>
+    <aside class="study-side-panel" id="study-side-panel" aria-label="阅读侧栏" hidden>
+      <div class="study-side-header">
+        <div class="study-side-modes" role="group" aria-label="侧栏内容">
+          <button type="button" data-side-pane="chat" aria-pressed="false" aria-controls="chat-panel"><svg aria-hidden="true"><use href="#i-chat"/></svg>AI 助手</button>
+          <button type="button" data-side-pane="original" aria-pressed="false" aria-controls="original-panel"><svg aria-hidden="true"><use href="#i-book"/></svg>原文对照</button>
+        </div>
+        <button class="icon-button" type="button" id="study-side-close" aria-label="收起侧栏" title="收起侧栏"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+        <header class="chat-header">
+          <div class="chat-heading">
+            <h2 class="sr-only" id="chat-title">AI 学习助手</h2>
+            <p class="chat-context" id="chat-context">正在打开章节…</p>
+          </div>
+          <div class="saved-chat-toolbar" id="saved-chat-toolbar">
+            <button type="button" class="saved-chat-toggle" id="saved-chat-toggle" aria-controls="saved-chat-list-panel" aria-expanded="false" aria-label="打开会话列表"><svg aria-hidden="true"><use href="#i-chat"/></svg><span id="saved-chat-title">新对话</span></button>
+            <button type="button" class="saved-chat-new" id="saved-chat-new">＋ 新建</button>
+          </div>
+        </header>
+        <section class="saved-chat-list-panel" id="saved-chat-list-panel" aria-label="本书会话列表" hidden><header class="saved-chat-list-heading"><div><h3>本书会话</h3><p>按章节保存，继续之前的讨论</p></div><button type="button" class="saved-chat-new" id="saved-chat-list-new">新建</button><button type="button" class="icon-button" id="saved-chat-list-close" aria-label="关闭会话列表"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header><button type="button" id="saved-chat-undo" hidden>已删除会话 · 撤销删除</button><div class="saved-chat-list" id="saved-chat-list"></div></section>
+        <nav class="learning-modes" aria-label="学习方式"><button type="button" data-learning-mode="ask" aria-pressed="true">问书</button><button type="button" data-learning-mode="socratic" aria-pressed="false">引导思考</button><button type="button" data-learning-mode="feynman" aria-pressed="false">我来讲</button><button type="button" data-learning-mode="debate" aria-pressed="false">辩一辩</button></nav>
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="learning-progress" id="learning-progress" hidden aria-live="polite"></div>
+          <div class="chat-welcome" id="chat-welcome"><p>从一个还想弄懂的概念开始。</p></div>
+          <div class="conversation" id="conversation" aria-live="polite"></div>
+        </div>
+        <div class="composer-area">
+          <div class="learning-actions" id="learning-actions" hidden><button type="button" data-learning-action="hint">给点提示</button><button type="button" data-learning-action="explain">直接讲解</button><button type="button" data-learning-action="finish">结束复盘</button><button type="button" id="learning-reset">新开练习</button></div>
+          <div class="chat-status-row">
+            <p id="saved-chat-status" role="status"></p>
+            <p class="model-note" id="model-note" role="status" hidden></p>
+          </div>
+          <form class="composer" id="ask-form">
+            <div class="composer-input">
+              <label class="sr-only" for="question-input">关于本章的问题或你的回答</label>
+              <textarea id="question-input" rows="1" placeholder="关于这一章，你想弄清楚什么？" maxlength="2000" aria-keyshortcuts="Enter Shift+Enter"></textarea>
+              <button type="submit" class="send-button" id="send-button" aria-label="发送问题" title="Enter 发送 · Shift + Enter 换行"><svg aria-hidden="true"><use href="#i-send"/></svg></button>
+            </div>
+            <div class="composer-bottom">
+              <div class="chat-reference-controls" id="chat-reference-controls">
+                <label class="chat-reference-toggle"><input type="checkbox" id="reference-chapter" checked><span>参考本章原文</span></label>
+                <div id="chat-retrieval-settings"></div>
+              </div>
+              <div class="composer-tools">
+                <button type="button" id="show-sources-button" title="材料说明"><svg aria-hidden="true"><use href="#i-source"/></svg><span>原文证据</span></button><span class="tool-divider"></span>
+                <button type="button" id="save-note-button" title="记一笔"><svg aria-hidden="true"><use href="#i-note"/></svg><span>记一笔</span></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="original-panel" id="original-panel" aria-label="原文对照" hidden>
+        <div class="original-tools" role="group" aria-label="原文阅读工具">
+          <button type="button" id="swap-reading-columns" aria-pressed="false" aria-keyshortcuts="Alt+Shift+X" title="互换左右栏（Alt + Shift + X）">⇄ 互换栏位</button>
+          <label id="original-font-control"><span class="sr-only">原文字号</span><select id="original-font"><option value="small">小字</option><option value="medium">标准字</option><option value="large">大字</option></select></label>
+          <label><span class="sr-only">原文主题</span><select id="original-theme"><option value="follow">跟随皮肤</option><option value="paper">浅色</option><option value="warm">暖色</option><option value="dark">深色</option></select></label>
+          <button type="button" id="weread-open">微信读书</button>
+        </div>
+        <p id="comparison-context" class="comparison-context" hidden></p>
+        <div class="original-pane-scroll" id="original-pane-scroll" tabindex="0" aria-label="章节完整原文"></div>
+      </section>
+    </aside>
+    <button class="drawer-backdrop" id="drawer-backdrop" aria-label="关闭引用面板" hidden></button>
+    <aside class="evidence-panel" id="evidence-panel" aria-label="原文证据" hidden><div class="evidence-top"><div><h2>原文证据</h2></div><button class="icon-button evidence-close" id="evidence-close" aria-label="关闭原文证据"><svg><use href="#i-close"/></svg></button></div><p class="evidence-caption" hidden></p><div id="evidence-list"></div><section class="answer-check" id="answer-check"></section></aside>
+    <div class="column-resizer drawer-resizer" id="evidence-resizer" role="separator" aria-label="调整引用面板宽度" aria-orientation="vertical" tabindex="0" hidden></div>
+  </div>
+
+
+  <dialog id="atlas-editor-dialog" class="book-import-dialog atlas-editor-dialog" aria-labelledby="atlas-editor-title">
+    <header class="dialog-heading">
+      <h2 id="atlas-editor-title">添加书籍</h2>
+      <button type="button" class="icon-button" data-close="atlas-editor-dialog" aria-label="关闭书籍编辑"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <form id="atlas-editor-form">
+      <label for="atlas-edit-library">从书架选择</label>
+      <select id="atlas-edit-library"><option value="">手动填写</option></select>
+      <div class="atlas-editor-metadata">
+        <label>书名<input id="atlas-edit-title" maxlength="140" required></label>
+        <label>作者<input id="atlas-edit-author" maxlength="100" required></label>
+      </div>
+      <label for="atlas-edit-terrain">地形</label>
+      <select id="atlas-edit-terrain" required></select>
+      <div class="atlas-editor-summary">
+        <label for="atlas-edit-summary">内容简介</label>
+        <button type="button" class="secondary-button" id="atlas-draft">AI 起草简介</button>
+      </div>
+      <textarea id="atlas-edit-summary" rows="5" maxlength="1200" placeholder="可手写，或生成后继续修改"></textarea>
+      <p id="atlas-editor-status" role="status" hidden></p>
+      <details id="atlas-icon-picker">
+        <summary>插画 <span id="atlas-icon-choice"></span></summary>
+        <label class="sr-only" for="atlas-icon-query">搜索插画</label>
+        <input type="search" id="atlas-icon-query" placeholder="按原书名或地形找插画">
+        <div class="atlas-icon-grid" id="atlas-icon-grid" role="group" aria-label="地图插画库"></div>
+      </details>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" data-close="atlas-editor-dialog">取消</button>
+        <button type="submit" class="primary-button" id="atlas-editor-submit">选择地图落点</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="book-import-dialog" class="book-import-dialog" aria-labelledby="book-import-title">
+    <header class="dialog-heading"><h2 id="book-import-title">导入书籍</h2><button type="button" class="icon-button" data-close="book-import-dialog" aria-label="关闭导入"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <form id="book-import-form">
+      <label for="book-upload">选择书籍文件</label>
+      <input type="file" id="book-upload" accept=".md,.txt,.pdf,.epub,.docx" required>
+      <p id="book-upload-types">MD、TXT、EPUB、DOCX 最大 25 MB，PDF 最大 100 MB。</p>
+      <fieldset id="book-generation-options">
+        <legend>章节生成方式</legend>
+        <label><input type="radio" name="generation_mode" value="manual" checked><span><strong>手动生成</strong><small>打开章节后，按需生成通览或精读。</small></span></label>
+        <label><input type="radio" name="generation_mode" value="on_open"><span><strong>打开章节时自动生成</strong><small>首次打开章节自动生成通览，精读仍按需生成。</small></span></label>
+      </fieldset>
+      <p id="book-import-feedback" role="status"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" data-close="book-import-dialog">取消</button><button type="submit" class="primary-button" id="book-import-confirm" disabled>确认导入</button></div>
+    </form>
+    <section class="import-book-search" aria-labelledby="import-book-search-heading">
+      <h3 id="import-book-search-heading">查找原著</h3>
+      <label class="sr-only" for="import-book-query">搜索书名</label>
+      <input type="search" id="import-book-query" maxlength="140" placeholder="输入书名">
+      <div class="import-book-search-links">
+        <button type="button" id="import-book-weread">在微信读书找原著</button>
+        <a id="import-book-zlibrary" href="https://z-lib.sk/" target="_blank" rel="noopener noreferrer">Z-Library 搜索 ↗</a>
+      </div>
+    </section>
+  </dialog>
+  <dialog id="reading-export-dialog" class="book-import-dialog" aria-labelledby="reading-export-title">
+    <div class="dialog-heading"><h2 id="reading-export-title">导出阅读材料</h2><button type="button" class="icon-button" data-close="reading-export-dialog" aria-label="关闭"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <form id="reading-export-form">
+      <fieldset><legend>范围</legend>
+        <label><input type="radio" name="scope" value="current" checked> 当前章节</label>
+        <label><input type="radio" name="scope" value="selected"> 选择章节</label>
+        <label><input type="radio" name="scope" value="all"> 本书全部已生成章节</label>
+      </fieldset>
+      <div id="reading-export-chapters" aria-label="选择章节" hidden></div>
+      <fieldset><legend>内容</legend>
+        <label><input type="checkbox" name="kinds" value="summary"> 通览</label>
+        <label><input type="checkbox" name="kinds" value="lesson"> 精读</label>
+      </fieldset>
+      <fieldset><legend>格式</legend>
+        <label><input type="radio" name="format" value="docx" checked> Word（.docx）</label>
+        <label><input type="radio" name="format" value="pdf"> PDF</label>
+        <label><input type="radio" name="format" value="md"> Markdown</label>
+      </fieldset>
+      <p id="reading-export-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" data-close="reading-export-dialog">取消</button><button type="submit" class="primary-button" id="reading-export-submit" disabled>导出</button></div>
+    </form>
+  </dialog>
+  <dialog id="model-settings-dialog" class="book-import-dialog" aria-labelledby="model-settings-title">
+    <header class="dialog-heading">
+      <h2 id="model-settings-title">模型设置</h2>
+      <button type="button" class="icon-button" data-close="model-settings-dialog" aria-label="关闭模型设置"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </header>
+    <p id="model-settings-current"></p>
+    <form id="model-settings-form" novalidate>
+      <label for="model-settings-service">服务商</label>
+      <select id="model-settings-service" required></select>
+      <label for="model-settings-url">API Base URL</label>
+      <input type="url" id="model-settings-url" placeholder="https://api.example.com/v1" maxlength="500" spellcheck="false" required>
+      <label for="model-settings-model">模型名称或 ID</label>
+      <input type="text" id="model-settings-model" maxlength="160" spellcheck="false" required>
+      <label for="model-settings-key" id="model-settings-key-label">API Key</label>
+      <input type="password" id="model-settings-key" autocomplete="off" spellcheck="false" maxlength="256">
+      <details id="model-settings-advanced">
+        <summary>高级选项</summary>
+        <label class="model-settings-json"><input type="checkbox" id="model-settings-json" aria-describedby="model-settings-json-help"> 启用 JSON 输出模式</label>
+        <p id="model-settings-json-help">让服务商按结构化格式返回内容，方便应用读取通览、精读和 Agent 动作。通常保留默认设置。</p>
+      </details>
+      <p id="model-settings-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions">
+        <button type="button" class="secondary-button" id="model-settings-test">测试连接</button>
+        <button type="submit" class="primary-button" id="model-settings-save">测试并保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="weread-dialog" class="book-import-dialog" aria-labelledby="weread-title">
+    <header class="dialog-heading"><h2 id="weread-title">在微信读书找原著</h2><button type="button" class="icon-button" data-close="weread-dialog" aria-label="关闭微信读书"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <form id="weread-form">
+      <label for="weread-query">书名</label><input type="search" id="weread-query" maxlength="140" required>
+      <div class="dialog-actions"><a class="secondary-button" href="https://weread.qq.com/" target="_blank" rel="noopener noreferrer">打开微信读书网页版 ↗</a><button type="submit" class="primary-button" id="weread-search">搜索</button></div>
+    </form>
+    <details id="weread-settings">
+      <summary>配置 API Key</summary>
+      <form id="weread-settings-form">
+        <label class="sr-only" for="weread-key">微信读书 API Key</label>
+        <input type="password" id="weread-key" autocomplete="off" spellcheck="false" maxlength="256" placeholder="粘贴 wrk- 开头的密钥" required>
+        <div class="dialog-actions">
+          <a href="https://weread.qq.com/r/weread-skills" target="_blank" rel="noopener noreferrer">获取官方 API Key ↗</a>
+          <button type="submit" class="primary-button" id="weread-save-key">保存</button>
+        </div>
+        <p id="weread-settings-status" role="status" hidden></p>
+      </form>
+    </details>
+    <p id="weread-status" role="status"></p>
+    <ul id="weread-results"></ul>
+  </dialog>
+  <input type="file" id="resume-pdf-upload" accept=".pdf" hidden>
+  <dialog id="note-dialog" class="note-dialog"><div class="dialog-heading"><div><h2>记下你的理解</h2></div><button class="icon-button" data-close="note-dialog" aria-label="关闭笔记"><svg><use href="#i-close"/></svg></button></div><p id="note-context"></p><form id="note-form"><label for="note-input">你的笔记</label><textarea id="note-input" placeholder="一个启发、一个疑问，或者试着用自己的话解释…" rows="7" maxlength="15000" required></textarea><div class="dialog-actions"><button type="button" class="secondary-button" data-close="note-dialog">稍后再写</button><button type="submit" class="primary-button" id="note-submit">保存笔记<svg aria-hidden="true"><use href="#i-check"/></svg></button></div></form></dialog>
+  <dialog id="search-dialog" class="search-dialog"><div class="dialog-heading"><div><h2 id="search-title">搜索结果</h2></div><button class="icon-button" data-close="search-dialog" aria-label="关闭搜索"><svg><use href="#i-close"/></svg></button></div><div id="search-results"></div></dialog>
+  <button type="button" class="pdf-import-task" id="pdf-import-task" hidden>PDF 导入进度</button>
+  <dialog class="pdf-import-dialog" id="pdf-import-dialog" aria-labelledby="pdf-import-title"><header class="pdf-import-heading"><div><small id="pdf-import-status">本地处理</small><h2 id="pdf-import-title">导入 PDF · 识别与校对</h2><p id="pdf-import-name"></p></div><button type="button" class="icon-button" id="pdf-import-close" aria-label="收起 PDF 导入，后台继续" title="收起后可从左下角继续"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header><p class="pdf-import-message" id="pdf-import-message" role="status" aria-live="polite"></p><div class="pdf-processing" id="pdf-processing"><progress id="pdf-import-progress" aria-label="PDF 处理进度"></progress><p id="pdf-import-count"></p><p>先提取文字层，缺少文字的页面在本机 OCR。书籍内容不会发送到聊天模型。</p></div><div id="pdf-review" hidden><div class="pdf-book-options"><label>书名<input id="pdf-book-title" maxlength="140" autocomplete="off"></label><label>阅读目录<select id="pdf-reading-mode"><option value="sections">按目录小节阅读</option><option value="chapters">按目录章节阅读</option><option value="pages">按 PDF 页码阅读</option><option value="manual">自定义目录</option></select></label></div><p class="pdf-review-note" id="pdf-outline-note"></p><details class="pdf-outline-editor" id="pdf-outline-editor"><summary>查看与修改阅读目录</summary><label for="pdf-outline-text">每行填写 PDF 文件页码 | 标题；须从第 1 页开始</label><textarea id="pdf-outline-text" rows="6" maxlength="300000" spellcheck="false"></textarea></details><div class="pdf-page-toolbar"><button type="button" id="pdf-page-previous">上一页</button><label class="sr-only" for="pdf-page-picker">校对页码</label><select id="pdf-page-picker"></select><button type="button" id="pdf-page-next">下一页</button><span class="pdf-page-method" id="pdf-page-method"></span></div><div class="pdf-review-grid"><section><h3>PDF 原页</h3><div class="pdf-page-preview" id="pdf-page-preview"><img id="pdf-page-image" alt="PDF 原页预览"></div></section><section><h3><label for="pdf-page-text">识别文字 · 可编辑</label></h3><textarea id="pdf-page-text" spellcheck="false" maxlength="6291456"></textarea></section></div><p class="pdf-review-note" id="pdf-draft-status" role="status">校对修改会自动保存在本机，刷新后可继续；确认后加入书架。</p><p class="pdf-review-note">重点检查人名、数字、公式和阅读顺序。OCR 置信度只是识别提示；普通重试会复用已完成页面；“全部重新 OCR”会重新生成文字并清除本轮校对稿。</p></div><footer class="pdf-import-footer"><button type="button" id="pdf-import-upload" hidden>选择同一文件继续上传</button><button type="button" id="pdf-import-cancel">取消导入</button><button type="button" id="pdf-import-retry" hidden>重新开始识别</button><button type="button" id="pdf-import-reprocess" hidden>全部重新 OCR</button><button type="button" class="primary-button" id="pdf-import-confirm" hidden>确认文字，加入书架</button></footer></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="english-word-dialog" class="english-dialog" aria-labelledby="english-word-title">
+    <header><h2 id="english-word-title">查词</h2><button aria-label="关闭查词" data-close="english-word-dialog">×</button></header>
+    <form><label class="sr-only" for="english-lookup">单词或短语</label><input id="english-lookup" lang="en" maxlength="80" autocomplete="off" placeholder="单词或短语" required><button type="submit">查询</button></form>
+    <div data-definition role="status"></div><blockquote lang="en"></blockquote>
+    <div class="english-dialog-actions"><button data-speak-word>发音</button><button data-word-context>本段解析</button><button class="english-primary" data-save-word disabled>加入生词本</button></div>
+  </dialog>
+  <dialog id="english-shelf-dialog" class="english-dialog" aria-labelledby="english-shelf-title">
+    <header><h2 id="english-shelf-title">我的学习</h2><button aria-label="关闭我的学习" data-close="english-shelf-dialog">×</button></header>
+    <div class="english-modes" data-shelf-kinds role="group" aria-label="保存类型"></div><div data-shelf-list></div>
+  </dialog>
+  <dialog id="english-note-dialog" class="english-dialog" aria-labelledby="english-note-title">
+    <header><h2 id="english-note-title">句子笔记</h2><button aria-label="关闭句子笔记" data-close="english-note-dialog">×</button></header>
+    <blockquote lang="en"></blockquote><form class="english-note-form"><label class="sr-only" for="english-note">笔记</label><textarea id="english-note" rows="4" maxlength="4000" required></textarea><button class="english-primary" type="submit">保存笔记</button></form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+  <dialog id="saved-chat-rename" class="saved-chat-rename" aria-labelledby="saved-chat-rename-title"><h3 id="saved-chat-rename-title">重命名会话</h3><form id="saved-chat-name-form"><label for="saved-chat-name">会话名称</label><input id="saved-chat-name" maxlength="80" required autocomplete="off"><div class="dialog-actions"><button type="button" class="secondary-button" id="saved-chat-rename-close">取消</button><button type="submit" class="primary-button" id="saved-chat-name-submit">保存名称</button></div></form></dialog>
+</body>
+</html>

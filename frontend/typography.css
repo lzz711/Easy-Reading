@@ -1,0 +1,56 @@
+@font-face {
+  font-family: "Educator Source Han Serif";
+  src: url("/fonts/SourceHanSerifCN-VF.otf.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+:root {
+  --reading-font: "Educator Source Han Serif", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  --serif: var(--reading-font);
+  --heading-serif: var(--reading-font);
+  --sans: var(--reading-font);
+  --reading-tracking: .025em;
+}
+body { letter-spacing: .01em; }
+button, input, select, textarea { font-family: inherit; letter-spacing: inherit; }
+.chapter-brief, .study-lesson, .study-lesson-existing, .brief-existing,
+.original-line, .framework-detail, .english-prose, .english-listen-line,
+.english-example, .english-translation, .chat-panel .answer-card, .chat-panel .question-bubble span {
+  letter-spacing: var(--reading-tracking);
+}
+pre, code { letter-spacing: normal; }
+/* One font covers both Chinese and digits, so chapter numbers share a baseline. */
+.workspace .chapter-header h1,.lesson-card>h2,.markdown-body h2,.markdown-body h3,.markdown-body h4,.understanding h3{font-family:var(--heading-serif);font-variant-numeric:lining-nums}
+.workspace .chapter-header h1{font-weight:600;letter-spacing:0;line-height:1.4}
+.chapter-prefix{display:inline-block;white-space:nowrap;margin-right:.2em;vertical-align:baseline}
+.lesson-card{container-type:inline-size}
+.lesson-card.markdown-body{font-size:15px;line-height:1.9;word-break:normal;overflow-wrap:break-word;max-width:800px}
+.lesson-card.markdown-body h2{font-size:clamp(20px,3.2cqi,24px);line-height:1.6;font-weight:600;letter-spacing:0;margin:25px 0 16px;word-break:normal;overflow-wrap:break-word}
+.lesson-card.markdown-body h3{font-size:18px;line-height:1.65;font-weight:600;margin:28px 0 12px;letter-spacing:0}
+.lesson-card.markdown-body h4{font-size:16px;line-height:1.7;font-weight:600;margin:23px 0 10px}
+.lesson-card.markdown-body p{line-height:1.9;margin:0 0 17px;color:#445344}
+.lesson-card.markdown-body p.source-retrieval-note{font-size:12px;line-height:1.8;color:#667760;margin:16px 0 23px;padding-bottom:15px;border-bottom:1px solid #e8ebe2}
+.lesson-card.markdown-body strong{font-weight:600}
+.lesson-card.markdown-body ul,.lesson-card.markdown-body ol{padding-left:1.6em;margin:12px 0 20px}
+.lesson-card.markdown-body li{padding-left:.25em;margin:0 0 9px;line-height:1.85}
+.lesson-card.markdown-body li::marker{font-family:var(--sans);font-variant-numeric:tabular-nums;color:#51704a}
+.lesson-card.markdown-body blockquote{font-size:14px;line-height:1.85;margin:20px 0;padding:14px 18px;border-radius:0 5px 5px 0}
+.lesson-card.markdown-body blockquote p{margin:0 0 12px;line-height:1.85}.lesson-card.markdown-body blockquote>:last-child{margin-bottom:0}
+.lesson-card.markdown-body blockquote ul,.lesson-card.markdown-body blockquote ol{margin:10px 0}
+.lesson-card.markdown-body code{font:12px/1.7 Consolas,"Courier New",monospace;overflow-wrap:anywhere}
+.lesson-card.markdown-body pre{font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.lesson-card.markdown-body pre code{padding:0;background:none;white-space:pre-wrap}
+.lesson-card.markdown-body table{font-size:13px;line-height:1.75;min-width:380px;margin:0}
+.lesson-card.markdown-body .table-wrap{margin:20px 0;max-width:100%;overflow:auto}
+.lesson-card.markdown-body th,.lesson-card.markdown-body td{padding:11px 13px;vertical-align:top}
+.material-label{font-size:11px;line-height:1.7}.breadcrumb{font-size:10px;line-height:1.7;letter-spacing:.8px}
+.chapter-subtitle{font-size:12px;line-height:1.8}.tabs button{font-size:12px;line-height:1.5}
+.mechanism-number{font:600 17px/1 var(--sans);font-variant-numeric:tabular-nums;width:36px;height:36px}
+.mechanism h3{font-size:16px;line-height:1.65}.mechanism p,.lesson-lead{font-size:14px;line-height:1.85}
+.chapter-item{align-items:flex-start}.chapter-number{font-family:var(--sans);font-variant-numeric:tabular-nums;font-size:12px;line-height:1.6;align-self:flex-start}
+.chapter-item span:last-child{font-size:13px;line-height:1.6}
+.citation{font-family:var(--sans);font-size:12px;font-variant-numeric:tabular-nums;vertical-align:baseline}
+.chat-heading h2{font-size:14px}.chat-context{font-size:12px;line-height:1.7}.chat-welcome h3{font-size:16px;line-height:1.5}
+@media(max-width:700px){.lesson-card.markdown-body{font-size:15px;line-height:1.9}.lesson-card.markdown-body h2{font-size:20px}.lesson-card.markdown-body h3{font-size:17px}.reading-scroll{padding-left:18px;padding-right:18px}.lesson-card{padding:20px 17px}.tabs button{font-size:11px}.chapter-subtitle{font-size:11px}}

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "name": "wealth-v1",
+  "status": "draft_pending_independent_human_review",
+  "source": "examples/the-wealth-of-nations/the-wealth-of-nations.md",
+  "source_sha256": "ff37efd5795b74daf7a6bb75b2b5bc9ae7f832a98fdcbd8b6c5d2f1029d92761",
+  "chapters": [
+    {
+      "id": 2,
+      "title": "论分工",
+      "start_line": 97,
+      "end_line": 122
+    },
+    {
+      "id": 3,
+      "title": "论分工的原由",
+      "start_line": 123,
+      "end_line": 134
+    },
+    {
+      "id": 4,
+      "title": "论分工受市场范围的限制",
+      "start_line": 135,
+      "end_line": 150
+    }
+  ],
+  "splits": {
+    "dev": {
+      "file": "dev.jsonl",
+      "sha256": "c1ae06ca19bdf52452dcf508bb39ddab7ddbc15c4d77d99267eae2492ba7130d",
+      "cases": 20
+    },
+    "test": {
+      "file": "test.jsonl",
+      "sha256": "c4367aa43c64e916f565b2ba5edf3c6ee18e9b519c3e9e8c555d4f2c24f323f7",
+      "cases": 40
+    }
+  },
+  "limitations": [
+    "Agent-authored candidate labels, not independent human ground truth.",
+    "Candidate test questions are withheld from model runs during this implementation; same-book passage overlap remains possible.",
+    "Static neutral histories test follow-up interpretation, not full autonomous conversation learning outcomes."
+  ]
+}

@@ -1,0 +1,4 @@
+-r requirements-core.txt
+fastapi==0.136.1
+uvicorn==0.47.0
+Pillow>=10

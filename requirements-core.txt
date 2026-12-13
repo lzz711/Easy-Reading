@@ -1,0 +1,11 @@
+# The original Claude pipeline and the local RAG CLI. Audio is optional.
+claude-agent-sdk>=0.2.101
+httpx
+python-dotenv
+pydantic>=2.11,<3
+pypdf>=6.20.1,<7
+pypdfium2>=5.14,<6
+tiktoken>=0.12,<1
+
+# PDF page previews rendered by pypdfium2
+Pillow>=10
