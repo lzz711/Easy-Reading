@@ -4,7 +4,7 @@
 
 导入自己的书，从通览抓住主线，在精读中理解难点，随时对照原文或向 AI 提问。截图以曼昆《宏观经济学》的消费物价指数小节为例。
 
-[本地体验](docs/07-部署与使用指南.md)　·　[评测报告](docs/05-评测方案与结果.md)
+产品演示（配音版）　[1. 地图与书架](https://github.com/lzz711/Easy-Reading/blob/main/assets/demos/Easy-Reading-Demo-Part1.mp4)　·　[2. 导入与阅读](https://github.com/lzz711/Easy-Reading/blob/main/assets/demos/Easy-Reading-Demo-Part2.mp4)　·　[3. 问答、练习与导出](https://github.com/lzz711/Easy-Reading/blob/main/assets/demos/Easy-Reading-Demo-Part3.mp4)　·　[本地体验](docs/07-部署与使用指南.md)　·　[评测报告](docs/05-评测方案与结果.md)
 
 ![名著地图上的宏观经济学书卡](assets/screenshots/book.png)
 
